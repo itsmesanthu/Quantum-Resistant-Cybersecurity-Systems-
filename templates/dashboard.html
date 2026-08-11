@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header text-center mb-5">
+    <h1 class="display-5 text-light">Welcome to Your Dashboard</h1>
+    <p class="lead text-light">Access advanced steganography tools and manage your secure operations</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-image fa-4x mb-3 text-primary"></i>
+                <h3 class="card-title">Image Steganography</h3>
+                <p class="card-text">Hide one image within another using advanced encryption and steganography techniques.</p>
+                <a href="{{ url_for('image_steganography') }}" class="btn btn-primary mt-3">
+                    <i class="fas fa-play me-2"></i>Start Tool
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-font fa-4x mb-3 text-success"></i>
+                <h3 class="card-title">Text Steganography</h3>
+                <p class="card-text">Embed encrypted text messages within images for secure communication.</p>
+                <a href="{{ url_for('text_steganography') }}" class="btn btn-success mt-3">
+                    <i class="fas fa-play me-2"></i>Start Tool
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card security-info">
+            <div class="card-body">
+                <h4 class="card-title">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Security Information
+                </h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Current Security Status:</h6>
+                        <span class="badge bg-success">Active</span>
+                        <p class="mt-2">All systems are operating with quantum-resistant encryption protocols.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Recent Activity:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Encryption keys generated</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Security protocols active</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>System monitoring enabled</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card stego-card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-image me-2"></i>
+                    Image Steganography Tool
+                </h3>
+            </div>
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-4" id="imageTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="embed-tab" data-bs-toggle="tab" data-bs-target="#embed" type="button">
+                            <i class="fas fa-download me-2"></i>Embed Image
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="extract-tab" data-bs-toggle="tab" data-bs-target="#extract" type="button">
+                            <i class="fas fa-upload me-2"></i>Extract Image
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="imageTabContent">
+                    <!-- Embed Tab -->
+                    <div class="tab-pane fade show active" id="embed" role="tabpanel">
+                        <form id="embedForm" enctype="multipart/form-data">
+                            <input type="hidden" name="operation" value="embed">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="carrier_image" class="form-label">Carrier Image</label>
+                                    <input type="file" class="form-control" id="carrier_image" name="carrier_image" accept="image/*" required>
+                                    <div class="form-text">The image that will contain the hidden image</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="hidden_image" class="form-label">Image to Hide</label>
+                                    <input type="file" class="form-control" id="hidden_image" name="hidden_image" accept="image/*" required>
+                                    <div class="form-text">The image you want to hide</div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-lock me-2"></i>Embed Image
+                            </button>
+                        </form>
+                        <div id="embedResult" class="mt-3"></div>
+                    </div>
+
+                    <!-- Extract Tab -->
+                    <div class="tab-pane fade" id="extract" role="tabpanel">
+                        <form id="extractForm" enctype="multipart/form-data">
+                            <input type="hidden" name="operation" value="extract">
+                            <div class="mb-3">
+                                <label for="encrypted_image" class="form-label">Encrypted Image</label>
+                                <input type="file" class="form-control" id="encrypted_image" name="encrypted_image" accept="image/*" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="key" class="form-label">Decryption Key</label>
+                                <input type="text" class="form-control" id="key" name="key" required placeholder="Enter the decryption key">
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-unlock me-2"></i>Extract Image
+                            </button>
+                        </form>
+                        <div id="extractResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card info-card">
+            <div class="card-body">
+                <h5><i class="fas fa-info-circle me-2"></i>How It Works</h5>
+                <p>This tool uses SM4 encryption and LSB steganography to hide images within other images. The process:</p>
+                <ol>
+                    <li>Encrypts the hidden image using military-grade SM4 encryption</li>
+                    <li>Embeds the encrypted data into the least significant bits of the carrier image</li>
+                    <li>Generates a secure key for extraction</li>
+                    <li>Only with the correct key can the hidden image be extracted and decrypted</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

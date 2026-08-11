@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card stego-card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-font me-2"></i>
+                    Text Steganography Tool
+                </h3>
+            </div>
+            <div class="card-body">
+                <ul class="nav nav-tabs mb-4" id="textTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="text-embed-tab" data-bs-toggle="tab" data-bs-target="#text-embed" type="button">
+                            <i class="fas fa-download me-2"></i>Embed Text
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="text-extract-tab" data-bs-toggle="tab" data-bs-target="#text-extract" type="button">
+                            <i class="fas fa-upload me-2"></i>Extract Text
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="textTabContent">
+                    <!-- Embed Text Tab -->
+                    <div class="tab-pane fade show active" id="text-embed" role="tabpanel">
+                        <form id="textEmbedForm" enctype="multipart/form-data">
+                            <input type="hidden" name="operation" value="embed">
+                            <div class="mb-3">
+                                <label for="text_carrier_image" class="form-label">Carrier Image</label>
+                                <input type="file" class="form-control" id="text_carrier_image" name="carrier_image" accept="image/*" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="text" class="form-label">Text to Hide</label>
+                                <textarea class="form-control" id="text" name="text" rows="4" required placeholder="Enter the text you want to hide"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-lock me-2"></i>Embed Text
+                            </button>
+                        </form>
+                        <div id="textEmbedResult" class="mt-3"></div>
+                    </div>
+
+                    <!-- Extract Text Tab -->
+                    <div class="tab-pane fade" id="text-extract" role="tabpanel">
+                        <form id="textExtractForm" enctype="multipart/form-data">
+                            <input type="hidden" name="operation" value="extract">
+                            <div class="mb-3">
+                                <label for="text_encrypted_image" class="form-label">Encrypted Image</label>
+                                <input type="file" class="form-control" id="text_encrypted_image" name="encrypted_image" accept="image/*" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="text_key" class="form-label">Decryption Key</label>
+                                <input type="text" class="form-control" id="text_key" name="key" required placeholder="Enter the decryption key">
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-unlock me-2"></i>Extract Text
+                            </button>
+                        </form>
+                        <div id="textExtractResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card info-card">
+            <div class="card-body">
+                <h5><i class="fas fa-info-circle me-2"></i>Text Steganography Process</h5>
+                <p>This tool securely hides text within images using:</p>
+                <ol>
+                    <li>SM4 encryption of the text data</li>
+                    <li>LSB steganography to embed encrypted data into image pixels</li>
+                    <li>Secure key generation for encryption/decryption</li>
+                    <li>Tamper-evident features to detect unauthorized access</li>
+                </ol>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Security Notice:</strong> Always keep your decryption keys secure and never share them with unauthorized parties.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

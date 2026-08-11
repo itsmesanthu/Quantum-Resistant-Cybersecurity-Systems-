@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-4 text-light">
+            <i class="fas fa-shield-alt me-3"></i>
+            Quantum Resistance Cyber Security Apparatus
+        </h1>
+        <p class="lead mb-4 text-light">
+            Advanced steganography and encryption platform for secure data hiding and transmission
+        </p>
+        
+        {% if not session.user_id %}
+        <div class="mt-5">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-user-plus me-2"></i>Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-sign-in-alt me-2"></i>Login
+            </a>
+        </div>
+        {% else %}
+        <div class="mt-5">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 feature-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-lock fa-3x mb-3 text-primary"></i>
+                    <h4 class="card-title">Military-Grade Encryption</h4>
+                    <p class="card-text">Utilizing SM4 encryption algorithms for maximum security and data protection.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 feature-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-image fa-3x mb-3 text-success"></i>
+                    <h4 class="card-title">Image Steganography</h4>
+                    <p class="card-text">Hide images within other images using advanced steganographic techniques.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 feature-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-font fa-3x mb-3 text-warning"></i>
+                    <h4 class="card-title">Text Steganography</h4>
+                    <p class="card-text">Embed encrypted text messages within images securely.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card security-card">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">
+                        <i class="fas fa-quantum-computer me-2"></i>
+                        Quantum-Resistant Security Features
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Advanced cryptographic algorithms</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Secure key generation and management</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Multi-layer data protection</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Steganographic data hiding</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Tamper-evident features</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Future-proof security protocols</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
